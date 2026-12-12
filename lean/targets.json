@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-013734-86B5-WittTypesInTwistedCholeskyRankRecurrences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the rank distribution of the twisted zero fiber\n$$\\{U\\in T_n(\\mathbb F_q)\\mid U^TGU=0\\}$$\nby a recurrence, and determine how the recurrence depends on the Witt type of $G$ and its position relative to the standard coordinate flag.\n\nFor $0\\le k\\le n$ and $r\\ge 0$, let $Z_{k,r}(G)$ consist of the matrices in this fiber of rank $r$ whose columns after column $k$ are zero. Put $a_{k,r}=|Z_{k,r}(G)|$. The desired distribution is $a_{n,r}$. For $k<n$ and $U\\in Z_{k,r}(G)$, write $W=\\operatorname{im}U$, $L=F_{k+1}\\cap W^{\\perp_G}$, and $E_k(U)=|\\{x\\in L:B(x,x)=0\\}|$.\n\nEstablish the initial values $a_{k,0}=1$ and $a_{0,r}=0$ for $r>0$ and the recurrence\n$$a_{k+1,r+1}=q^{r+1}a_{k,r+1}+\\sum_{U\\in Z_{k,r}(G)}\\bigl(E_k(U)-q^r\\bigr).$$\n\nDetermine the extension coefficient using the restriction of $B$ to $L$. Write $t=\\dim L$ and $d=\\dim(L/\\operatorname{rad}(B|_L))$, where the radical consists of the vectors in $L$ orthogonal to all of $L$. In odd characteristic and positive even $d$, call the induced nondegenerate form split if it has a totally isotropic subspace of dimension $d/2$. Verify the coefficient formula\n$$E_k(U)=\\begin{cases}\nq^t & \\text{characteristic two and the restriction is alternating},\\\\\nq^{t-1} & \\text{characteristic two and the restriction is nonalternating},\\\\\nq^t & \\text{odd characteristic and } d=0,\\\\\nq^{t-1} & \\text{odd characteristic and } d \\text{ is odd},\\\\\nq^{t-1}+(q-1)q^{t-d/2-1} & \\text{odd characteristic and positive even }d,\\ \\text{split},\\\\\nq^{t-1}-(q-1)q^{t-d/2-1} & \\text{odd characteristic and positive even }d,\\ \\text{nonsplit}.\n\\end{cases}$$\nHere alternating means $B(x,x)=0$ for every $x$ in the indicated space.\n\nFor the last column, establish $t=n-r$ and $d=n-2r$ in this formula. In odd characteristic with $d>0$ even, the plus sign corresponds to the ambient form being split. In characteristic two, the alternating case at this step corresponds to $W$ containing the unique vector $c_G$ satisfying $B(c_G,x)^2=B(x,x)$ for every $x\\in\\mathbb F_q^n$. Exhibit two congruent nondegenerate symmetric forms over $\\mathbb F_3$ in dimension two with different rank-one counts for the same standard coordinate flag.",
+          "title": "Witt-type dependence of rank recurrences for twisted triangular Cholesky zero fibers",
+          "value": "The recurrence enumerates triangular zero roots rank by rank for arbitrary nondegenerate symmetric forms over finite fields. Its extension coefficients identify the effects of the local quadratic types along the coordinate flag and of the ambient Witt type at the final column."
+        },
+        "zh": {
+          "statement": "求扭曲零纤维\n$$\\{U\\in T_n(\\mathbb F_q)\\mid U^TGU=0\\}$$\n的秩分布递推，并确定递推如何依赖于 $G$ 的 Witt 型及其与标准坐标旗标的相对位置。\n\n对 $0\\le k\\le n$ 和 $r\\ge 0$，记 $Z_{k,r}(G)$ 为该纤维中秩为 $r$ 且第 $k$ 列之后各列均为零的矩阵集合。令 $a_{k,r}=|Z_{k,r}(G)|$，所求秩分布为 $a_{n,r}$。对 $k<n$ 和 $U\\in Z_{k,r}(G)$，令 $W=\\operatorname{im}U$、$L=F_{k+1}\\cap W^{\\perp_G}$，并记 $E_k(U)=|\\{x\\in L:B(x,x)=0\\}|$。\n\n证明初值 $a_{k,0}=1$ 以及 $r>0$ 时的 $a_{0,r}=0$，并建立递推\n$$a_{k+1,r+1}=q^{r+1}a_{k,r+1}+\\sum_{U\\in Z_{k,r}(G)}\\bigl(E_k(U)-q^r\\bigr).$$\n\n用 $B$ 在 $L$ 上的限制计算扩张系数。记 $t=\\dim L$、$d=\\dim(L/\\operatorname{rad}(B|_L))$，其中根基由 $L$ 中与整个 $L$ 正交的向量组成。奇特征下，若 $d$ 为正偶数，当且仅当诱导的非退化型存在维数为 $d/2$ 的全迷向子空间时，称其为分裂型。验证系数公式\n$$E_k(U)=\\begin{cases}\nq^t & \\text{特征二，且限制型为交错型},\\\\\nq^{t-1} & \\text{特征二，且限制型为非交错型},\\\\\nq^t & \\text{奇特征，且 }d=0,\\\\\nq^{t-1} & \\text{奇特征，且 }d\\text{ 为奇数},\\\\\nq^{t-1}+(q-1)q^{t-d/2-1} & \\text{奇特征，}d\\text{ 为正偶数，分裂型},\\\\\nq^{t-1}-(q-1)q^{t-d/2-1} & \\text{奇特征，}d\\text{ 为正偶数，非分裂型}.\n\\end{cases}$$\n交错指所讨论的空间中每个 $x$ 都满足 $B(x,x)=0$。\n\n在递推的最后一列，证明该公式中的 $t=n-r$ 且 $d=n-2r$。奇特征下，若 $d$ 为正偶数，正号对应整体对称型为分裂型。特征二时，这一步的交错情形对应于 $W$ 含有唯一满足对所有 $x\\in\\mathbb F_q^n$ 有 $B(c_G,x)^2=B(x,x)$ 的向量 $c_G$。给出 $\\mathbb F_3$ 上两个合同的二阶非退化对称型，使它们在同一标准坐标旗标下的秩一计数不同。",
+          "title": "扭曲上三角 Cholesky 零纤维的秩递推与 Witt 型",
+          "value": "该递推对有限域上任意非退化对称型的上三角零根逐秩计数。扩张系数刻画了局部二次型沿坐标旗标的影响，以及整体 Witt 型在最后一列的作用。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hongfeng Wu",
+          "Kai Zhou"
+        ],
+        "locator": "Section Eight, item Five, page Forty-Three",
+        "path": "README.md",
+        "prior_credit": "Hongfeng Wu and Kai Zhou posed the twisted-fiber question in the conclusion. Their Theorems Six dot Two and Six dot Seven establish rank recurrences for the standard dot product in even and odd characteristic, respectively. Their Lemma Six dot Five gives the nondegenerate quadratic zero count in odd characteristic.",
+        "revision": "71923c32778d1d54eb0a0196ee1c33a22fdf68e7",
+        "sha256": "0f5f80d09a1b4e6a750c291c25edf41b2cd0a9334779a1cd65757578dadbefc2"
+      },
+      "state": "preparing",
+      "target_digest": "d304413f984d430fea69f49bdad4b534ee16171974ddcea0b28bddbdc6c6ce19"
+    }
+  }
 }
