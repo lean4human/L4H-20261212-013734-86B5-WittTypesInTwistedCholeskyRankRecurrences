@@ -24,6 +24,30 @@
           "value": "该递推对有限域上任意非退化对称型的上三角零根逐秩计数。扩张系数刻画了局部二次型沿坐标旗标的影响，以及整体 Witt 型在最后一列的作用。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero gives one empty matrix and no extension step. Rank zero is counted at every prefix. Quotient rank zero counts all extension vectors. The half-dimension correction uses positive even quotient rank.",
+        "correspondence": {
+          "conclusion": "The target specifies the initial counts, the recurrence for every transition, the local extension counts, the final-step ambient relations, and the existence of a flag-sensitive congruent pair.",
+          "correspondence": "The matrix zero test, column support, filtered cardinalities, Gram-matrix rank, totally isotropic dimension tests and final congruence witness express the corresponding manuscript obligations.",
+          "definitions": "The paper supplies the upper triangular matrices in standard ordered coordinates and the rank-refined zero fiber. The manuscript defines a column prefix, its image, the allowed extension space, and the form on its radical quotient.",
+          "hypotheses": "Both languages and Lean allow every finite field, every natural matrix size, and every symmetric invertible Gram matrix. Characteristic and splitting enter as cases of the conclusion.",
+          "reviewer": "site-review-5tSR3qXyNzWxEn43UlcrV8NK2AbjRK0RazOQADHEgfc",
+          "scope": "The explicit equations and the witness specify an answer for the full twisted family. The earlier standard dot-product recurrences and the nondegenerate zero count supply the background.",
+          "source_statement": "Section Eight item Five on page Forty-Three of the first arXiv version asks for the rank recurrences of triangular twisted zero fibers for a nondegenerate symmetric form and their dependence on Witt type."
+        },
+        "dependencies": "The antecedents are the standard-form recurrences and the odd-characteristic nondegenerate quadratic zero count. The twisted target uses finite-field linear algebra with the fixed flag and Witt reduction. The registered Frobenius result belongs to item Four.",
+        "domains": "The field is finite. The ambient space is the coordinate space of the matrix dimension. The prefix index counts retained columns and the rank index ranges over all natural values.",
+        "evidence": {
+          "audit_sha256": "060b2df617047f83ae713c0dd5187ed1f15f53f3a2d39406b43594ad93b1e81e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d5a71000c35f358a1335e464edf73209d2dd9d84b42cc140018e2aeae2ce7dfa"
+        },
+        "nonvacuity": "The zero matrix is a good prefix for any admissible form. The extension-space basis exists by an explicit conjunct. The final existential uses two-dimensional forms over the three-element field.",
+        "preparer": "site-publication-71923c32778d1d54eb0a0196ee1c33a22fdf68e7",
+        "reviewer": "site-review-5tSR3qXyNzWxEn43UlcrV8NK2AbjRK0RazOQADHEgfc",
+        "source_sha256": "0f5f80d09a1b4e6a750c291c25edf41b2cd0a9334779a1cd65757578dadbefc2",
+        "target_digest": "d304413f984d430fea69f49bdad4b534ee16171974ddcea0b28bddbdc6c6ce19"
+      },
       "source": {
         "authors": [
           "Hongfeng Wu",
@@ -35,7 +59,7 @@
         "revision": "71923c32778d1d54eb0a0196ee1c33a22fdf68e7",
         "sha256": "0f5f80d09a1b4e6a750c291c25edf41b2cd0a9334779a1cd65757578dadbefc2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d304413f984d430fea69f49bdad4b534ee16171974ddcea0b28bddbdc6c6ce19"
     }
   }
