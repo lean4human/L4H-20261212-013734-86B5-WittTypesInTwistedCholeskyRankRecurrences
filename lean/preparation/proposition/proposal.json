@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathbb F_q$ be any finite field, let $n\\ge 0$, and let $G$ be a symmetric $n\\times n$ matrix over $\\mathbb F_q$ with $\\det G\\ne 0$. The set $T_n(\\mathbb F_q)$ consists of all upper triangular $n\\times n$ matrices in the standard ordered coordinates. Write $B(x,y)=x^TGy$ and $F_k=\\operatorname{span}(e_1,\\ldots,e_k)$ for $0\\le k\\le n$.",
+      "id": "ambient-domain",
+      "lean_fragment": "    (∀ (K : Type) [Field K] [Fintype K] (n : ℕ)\n        (G : Matrix (Fin n) (Fin n) K),\n      G.transpose = G → G.det ≠ 0 →\n      let V := Fin n → K\n      let M := Matrix (Fin n) (Fin n) K\n      let q := Fintype.card K\n      let pair := fun x y : V => dotProduct x (G.mulVec y)\n      let goodPrefix := fun (k : ℕ) (U : M) => isRootPrefix K n k G U\n      let allowed := fun (k : ℕ) (U : M) (x : V) =>\n        (∀ i : Fin n, k < i.val → x i = 0) ∧\n        (∀ j : Fin n, j.val < k → pair (fun i => U i j) x = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0\\le k\\le n$ and $r\\ge 0$, let $Z_{k,r}(G)$ consist of the matrices in this fiber of rank $r$ whose columns after column $k$ are zero. Put $a_{k,r}=|Z_{k,r}(G)|$. The desired distribution is $a_{n,r}$. For $k<n$ and $U\\in Z_{k,r}(G)$, write $W=\\operatorname{im}U$, $L=F_{k+1}\\cap W^{\\perp_G}$, and $E_k(U)=|\\{x\\in L:B(x,x)=0\\}|$.",
+      "id": "prefix-and-extension-space",
+      "lean_fragment": "    let isRootPrefix := fun (K : Type) [Field K] (n k : ℕ)\n        (G U : Matrix (Fin n) (Fin n) K) =>\n      (∀ i j : Fin n, j < i ∨ k ≤ j.val → U i j = 0) ∧ U.transpose * G * U = 0\n    let prefixCount := fun (K : Type) [Field K] (n k : ℕ)\n        (G : Matrix (Fin n) (Fin n) K) (r : ℕ) =>\n      Nat.card {U : Matrix (Fin n) (Fin n) K // isRootPrefix K n k G U ∧ U.rank = r}\n    (∀ (K : Type) [Field K] [Fintype K] (n : ℕ)\n        (G : Matrix (Fin n) (Fin n) K),\n      G.transpose = G → G.det ≠ 0 →\n      let V := Fin n → K\n      let M := Matrix (Fin n) (Fin n) K\n      let q := Fintype.card K\n      let pair := fun x y : V => dotProduct x (G.mulVec y)\n      let goodPrefix := fun (k : ℕ) (U : M) => isRootPrefix K n k G U\n      let allowed := fun (k : ℕ) (U : M) (x : V) =>\n        (∀ i : Fin n, k < i.val → x i = 0) ∧\n        (∀ j : Fin n, j.val < k → pair (fun i => U i j) x = 0)\n      let extensionCount := fun (k : ℕ) (U : M) =>\n        Nat.card {x : V // allowed k U x ∧ pair x x = 0}\n      let isBasis := fun (k : ℕ) (U : M) (t : ℕ) (f : (Fin t → K) →ₗ[K] V) =>\n        Function.Injective f ∧ (∀ x : V, allowed k U x ↔ ∃ y : Fin t → K, f y = x)\n      let basisGram (t : ℕ) (f : (Fin t → K) →ₗ[K] V) : Matrix (Fin t) (Fin t) K :=\n        let basisVector := fun i j : Fin t => if j = i then (1 : K) else 0\n        fun i j => pair (f (basisVector i)) (f (basisVector j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Establish the initial values $a_{k,0}=1$ and $a_{0,r}=0$ for $r>0$ and the recurrence",
+      "id": "initial-values",
+      "lean_fragment": "      count 0 G 0 = 1 ∧ (∀ r : ℕ, count 0 G (r + 1) = 0) ∧\n      (∀ k : ℕ, k ≤ n → count k G 0 = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Establish the initial values $a_{k,0}=1$ and $a_{0,r}=0$ for $r>0$ and the recurrence\n$$a_{k+1,r+1}=q^{r+1}a_{k,r+1}+\\sum_{U\\in Z_{k,r}(G)}\\bigl(E_k(U)-q^r\\bigr).$$",
+      "id": "rank-recurrence",
+      "lean_fragment": "      (∀ k r : ℕ, k < n →\n        count (k + 1) G (r + 1) =\n          q ^ (r + 1) * count k G (r + 1) +\n            Finset.sum (Finset.univ.filter (fun U : M => goodPrefix k U ∧ U.rank = r))\n              (fun U => extensionCount k U - q ^ r)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the extension coefficient using the restriction of $B$ to $L$. Write $t=\\dim L$ and $d=\\dim(L/\\operatorname{rad}(B|_L))$, where the radical consists of the vectors in $L$ orthogonal to all of $L$. In odd characteristic and positive even $d$, call the induced nondegenerate form split if it has a totally isotropic subspace of dimension $d/2$. Verify the coefficient formula\n$$E_k(U)=\\begin{cases}\nq^t & \\text{characteristic two and the restriction is alternating},\\\\\nq^{t-1} & \\text{characteristic two and the restriction is nonalternating},\\\\\nq^t & \\text{odd characteristic and } d=0,\\\\\nq^{t-1} & \\text{odd characteristic and } d \\text{ is odd},\\\\\nq^{t-1}+(q-1)q^{t-d/2-1} & \\text{odd characteristic and positive even }d,\\ \\text{split},\\\\\nq^{t-1}-(q-1)q^{t-d/2-1} & \\text{odd characteristic and positive even }d,\\ \\text{nonsplit}.\n\\end{cases}$$\nHere alternating means $B(x,x)=0$ for every $x$ in the indicated space.",
+      "id": "local-extension-coefficients",
+      "lean_fragment": "      (∀ (k : ℕ) (U : M), k < n → goodPrefix k U →\n        (∃ (t : ℕ) (f : (Fin t → K) →ₗ[K] V), isBasis k U t f) ∧\n        ∀ (t : ℕ) (f : (Fin t → K) →ₗ[K] V), isBasis k U t f →\n          let d := (basisGram t f).rank\n          let split := ∃ s : (Fin (t - d + d / 2) → K) →ₗ[K] (Fin t → K),\n            Function.Injective s ∧ ∀ a b, pair (f (s a)) (f (s b)) = 0\n          extensionCount k U =\n            if (2 : K) = 0 then\n              if ∀ x : Fin t → K, pair (f x) (f x) = 0 then q ^ t else q ^ (t - 1)\n            else if d = 0 then q ^ t\n            else if d % 2 = 1 then q ^ (t - 1)\n            else\n              let correction := (q - 1) * q ^ (t - d + d / 2 - 1)\n              if split then q ^ (t - 1) + correction else q ^ (t - 1) - correction) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the last column, establish $t=n-r$ and $d=n-2r$ in this formula. In odd characteristic with $d>0$ even, the plus sign corresponds to the ambient form being split. In characteristic two, the alternating case at this step corresponds to $W$ containing the unique vector $c_G$ satisfying $B(c_G,x)^2=B(x,x)$ for every $x\\in\\mathbb F_q^n$.",
+      "id": "final-column-witt-type",
+      "lean_fragment": "      (∀ (k : ℕ) (U : M), k + 1 = n → goodPrefix k U →\n        let r := U.rank\n        let d := n - 2 * r\n        let ambientSplit := ∃ s : (Fin (n / 2) → K) →ₗ[K] V,\n          Function.Injective s ∧ ∀ a b, pair (s a) (s b) = 0\n        let isCharacteristicVector := fun c : V => ∀ x : V, pair c x ^ 2 = pair x x\n        let containsCharacteristicVector := ∃ y : V, isCharacteristicVector (U.mulVec y)\n        (∀ (t : ℕ) (f : (Fin t → K) →ₗ[K] V), isBasis k U t f →\n          t = n - r ∧ (basisGram t f).rank = d) ∧\n        ((2 : K) = 0 → ∃! c : V, isCharacteristicVector c) ∧\n        extensionCount k U =\n          if (2 : K) = 0 then\n            if containsCharacteristicVector then q ^ (n - r) else q ^ (n - r - 1)\n          else if d = 0 then q ^ r\n          else if d % 2 = 1 then q ^ (n - r - 1)\n          else\n            let correction := (q - 1) * q ^ (r + d / 2 - 1)\n            if ambientSplit then q ^ (n - r - 1) + correction\n            else q ^ (n - r - 1) - correction)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exhibit two congruent nondegenerate symmetric forms over $\\mathbb F_3$ in dimension two with different rank-one counts for the same standard coordinate flag.",
+      "id": "congruent-flag-witness",
+      "lean_fragment": "    (∃ G H P : Matrix (Fin 2) (Fin 2) (ZMod 3),\n      G.transpose = G ∧ H.transpose = H ∧ G.det ≠ 0 ∧ H.det ≠ 0 ∧ P.det ≠ 0 ∧\n      P.transpose * G * P = H ∧\n      prefixCount (ZMod 3) 2 2 G 1 ≠ prefixCount (ZMod 3) 2 2 H 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-71923c32778d1d54eb0a0196ee1c33a22fdf68e7",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for the column recurrence, the extension counts for the local form types, their relation to the ambient Witt type at the final column, and congruent forms with different rank-one counts.",
+      "credit": "Hongfeng Wu and Kai Zhou posed the twisted-fiber question in item Five of Section Eight. Their standard dot-product recurrences and their odd-characteristic quadratic zero count supply the antecedents.",
+      "motivation": "Twisted triangular zero fibers count roots by rank for a symmetric form in fixed coordinates. A congruence of ambient forms can change their relative position to the coordinate flag.",
+      "statement": "Determine the rank distribution of the twisted zero fiber\n$$\\{U\\in T_n(\\mathbb F_q)\\mid U^TGU=0\\}$$\nby a recurrence, and determine how the recurrence depends on the Witt type of $G$ and its position relative to the standard coordinate flag.\n\nFor $0\\le k\\le n$ and $r\\ge 0$, let $Z_{k,r}(G)$ consist of the matrices in this fiber of rank $r$ whose columns after column $k$ are zero. Put $a_{k,r}=|Z_{k,r}(G)|$. The desired distribution is $a_{n,r}$. For $k<n$ and $U\\in Z_{k,r}(G)$, write $W=\\operatorname{im}U$, $L=F_{k+1}\\cap W^{\\perp_G}$, and $E_k(U)=|\\{x\\in L:B(x,x)=0\\}|$.\n\nEstablish the initial values $a_{k,0}=1$ and $a_{0,r}=0$ for $r>0$ and the recurrence\n$$a_{k+1,r+1}=q^{r+1}a_{k,r+1}+\\sum_{U\\in Z_{k,r}(G)}\\bigl(E_k(U)-q^r\\bigr).$$\n\nDetermine the extension coefficient using the restriction of $B$ to $L$. Write $t=\\dim L$ and $d=\\dim(L/\\operatorname{rad}(B|_L))$, where the radical consists of the vectors in $L$ orthogonal to all of $L$. In odd characteristic and positive even $d$, call the induced nondegenerate form split if it has a totally isotropic subspace of dimension $d/2$. Verify the coefficient formula\n$$E_k(U)=\\begin{cases}\nq^t & \\text{characteristic two and the restriction is alternating},\\\\\nq^{t-1} & \\text{characteristic two and the restriction is nonalternating},\\\\\nq^t & \\text{odd characteristic and } d=0,\\\\\nq^{t-1} & \\text{odd characteristic and } d \\text{ is odd},\\\\\nq^{t-1}+(q-1)q^{t-d/2-1} & \\text{odd characteristic and positive even }d,\\ \\text{split},\\\\\nq^{t-1}-(q-1)q^{t-d/2-1} & \\text{odd characteristic and positive even }d,\\ \\text{nonsplit}.\n\\end{cases}$$\nHere alternating means $B(x,x)=0$ for every $x$ in the indicated space.\n\nFor the last column, establish $t=n-r$ and $d=n-2r$ in this formula. In odd characteristic with $d>0$ even, the plus sign corresponds to the ambient form being split. In characteristic two, the alternating case at this step corresponds to $W$ containing the unique vector $c_G$ satisfying $B(c_G,x)^2=B(x,x)$ for every $x\\in\\mathbb F_q^n$. Exhibit two congruent nondegenerate symmetric forms over $\\mathbb F_3$ in dimension two with different rank-one counts for the same standard coordinate flag.",
+      "title": "Witt-type dependence of rank recurrences for twisted triangular Cholesky zero fibers"
+    },
+    "zh": {
+      "contribution": "目标要求给出逐列的秩递推，按局部限制型计算扩张数，说明最后一列与整体 Witt 型的关系，并给出合同而秩一计数不同的二阶例子。",
+      "credit": "Hongfeng Wu 与 Kai Zhou 在第八节第五项提出扭曲零纤维问题。论文中的标准内积零纤维秩递推和奇特征二次型零点计数为这些证明义务提供背景。",
+      "motivation": "扭曲零纤维按秩记录对称型在固定坐标下的上三角零根。一般合同变换可能改变对称型与坐标旗标的相对位置，从而改变秩计数。",
+      "statement": "求扭曲零纤维\n$$\\{U\\in T_n(\\mathbb F_q)\\mid U^TGU=0\\}$$\n的秩分布递推，并确定递推如何依赖于 $G$ 的 Witt 型及其与标准坐标旗标的相对位置。\n\n对 $0\\le k\\le n$ 和 $r\\ge 0$，记 $Z_{k,r}(G)$ 为该纤维中秩为 $r$ 且第 $k$ 列之后各列均为零的矩阵集合。令 $a_{k,r}=|Z_{k,r}(G)|$，所求秩分布为 $a_{n,r}$。对 $k<n$ 和 $U\\in Z_{k,r}(G)$，令 $W=\\operatorname{im}U$、$L=F_{k+1}\\cap W^{\\perp_G}$，并记 $E_k(U)=|\\{x\\in L:B(x,x)=0\\}|$。\n\n证明初值 $a_{k,0}=1$ 以及 $r>0$ 时的 $a_{0,r}=0$，并建立递推\n$$a_{k+1,r+1}=q^{r+1}a_{k,r+1}+\\sum_{U\\in Z_{k,r}(G)}\\bigl(E_k(U)-q^r\\bigr).$$\n\n用 $B$ 在 $L$ 上的限制计算扩张系数。记 $t=\\dim L$、$d=\\dim(L/\\operatorname{rad}(B|_L))$，其中根基由 $L$ 中与整个 $L$ 正交的向量组成。奇特征下，若 $d$ 为正偶数，当且仅当诱导的非退化型存在维数为 $d/2$ 的全迷向子空间时，称其为分裂型。验证系数公式\n$$E_k(U)=\\begin{cases}\nq^t & \\text{特征二，且限制型为交错型},\\\\\nq^{t-1} & \\text{特征二，且限制型为非交错型},\\\\\nq^t & \\text{奇特征，且 }d=0,\\\\\nq^{t-1} & \\text{奇特征，且 }d\\text{ 为奇数},\\\\\nq^{t-1}+(q-1)q^{t-d/2-1} & \\text{奇特征，}d\\text{ 为正偶数，分裂型},\\\\\nq^{t-1}-(q-1)q^{t-d/2-1} & \\text{奇特征，}d\\text{ 为正偶数，非分裂型}.\n\\end{cases}$$\n交错指所讨论的空间中每个 $x$ 都满足 $B(x,x)=0$。\n\n在递推的最后一列，证明该公式中的 $t=n-r$ 且 $d=n-2r$。奇特征下，若 $d$ 为正偶数，正号对应整体对称型为分裂型。特征二时，这一步的交错情形对应于 $W$ 含有唯一满足对所有 $x\\in\\mathbb F_q^n$ 有 $B(c_G,x)^2=B(x,x)$ 的向量 $c_G$。给出 $\\mathbb F_3$ 上两个合同的二阶非退化对称型，使它们在同一标准坐标旗标下的秩一计数不同。",
+      "title": "扭曲上三角 Cholesky 零纤维的秩递推与 Witt 型"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-013734-86B5-WittTypesInTwistedCholeskyRankRecurrences",
+  "review_scope": {
+    "boundary_cases": "Dimension zero gives one empty matrix and no extension step. Rank zero is counted at every prefix. Quotient rank zero counts all extension vectors. The half-dimension correction uses positive even quotient rank.",
+    "correspondence": {
+      "conclusion": "The target specifies the initial counts, the recurrence for every transition, the local extension counts, the final-step ambient relations, and the existence of a flag-sensitive congruent pair.",
+      "correspondence": "The matrix zero test, column support, filtered cardinalities, Gram-matrix rank, totally isotropic dimension tests and final congruence witness express the corresponding manuscript obligations.",
+      "definitions": "The paper supplies the upper triangular matrices in standard ordered coordinates and the rank-refined zero fiber. The manuscript defines a column prefix, its image, the allowed extension space, and the form on its radical quotient.",
+      "hypotheses": "Both languages and Lean allow every finite field, every natural matrix size, and every symmetric invertible Gram matrix. Characteristic and splitting enter as cases of the conclusion.",
+      "reviewer": "site-review-5tSR3qXyNzWxEn43UlcrV8NK2AbjRK0RazOQADHEgfc",
+      "scope": "The explicit equations and the witness specify an answer for the full twisted family. The earlier standard dot-product recurrences and the nondegenerate zero count supply the background.",
+      "source_statement": "Section Eight item Five on page Forty-Three of the first arXiv version asks for the rank recurrences of triangular twisted zero fibers for a nondegenerate symmetric form and their dependence on Witt type."
+    },
+    "dependencies": "The antecedents are the standard-form recurrences and the odd-characteristic nondegenerate quadratic zero count. The twisted target uses finite-field linear algebra with the fixed flag and Witt reduction. The registered Frobenius result belongs to item Four.",
+    "domains": "The field is finite. The ambient space is the coordinate space of the matrix dimension. The prefix index counts retained columns and the rank index ranges over all natural values.",
+    "nonvacuity": "The zero matrix is a good prefix for any admissible form. The extension-space basis exists by an explicit conjunct. The final existential uses two-dimensional forms over the three-element field.",
+    "preparer": "site-publication-71923c32778d1d54eb0a0196ee1c33a22fdf68e7",
+    "reviewer": "site-review-5tSR3qXyNzWxEn43UlcrV8NK2AbjRK0RazOQADHEgfc",
+    "source_sha256": "0f5f80d09a1b4e6a750c291c25edf41b2cd0a9334779a1cd65757578dadbefc2",
+    "target_digest": "d304413f984d430fea69f49bdad4b534ee16171974ddcea0b28bddbdc6c6ce19"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hongfeng Wu",
+      "Kai Zhou"
+    ],
+    "locator": "Section Eight, item Five, page Forty-Three",
+    "path": "README.md",
+    "prior_credit": "Hongfeng Wu and Kai Zhou posed the twisted-fiber question in the conclusion. Their Theorems Six dot Two and Six dot Seven establish rank recurrences for the standard dot product in even and odd characteristic, respectively. Their Lemma Six dot Five gives the nondegenerate quadratic zero count in odd characteristic.",
+    "revision": "71923c32778d1d54eb0a0196ee1c33a22fdf68e7",
+    "sha256": "0f5f80d09a1b4e6a750c291c25edf41b2cd0a9334779a1cd65757578dadbefc2"
+  },
+  "source_digest": "0f5f80d09a1b4e6a750c291c25edf41b2cd0a9334779a1cd65757578dadbefc2",
+  "sources": {
+    "README.md": {
+      "sha256": "0f5f80d09a1b4e6a750c291c25edf41b2cd0a9334779a1cd65757578dadbefc2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    let isRootPrefix := fun (K : Type) [Field K] (n k : ℕ)\n        (G U : Matrix (Fin n) (Fin n) K) =>\n      (∀ i j : Fin n, j < i ∨ k ≤ j.val → U i j = 0) ∧ U.transpose * G * U = 0\n    let prefixCount := fun (K : Type) [Field K] (n k : ℕ)\n        (G : Matrix (Fin n) (Fin n) K) (r : ℕ) =>\n      Nat.card {U : Matrix (Fin n) (Fin n) K // isRootPrefix K n k G U ∧ U.rank = r}\n    (∀ (K : Type) [Field K] [Fintype K] (n : ℕ)\n        (G : Matrix (Fin n) (Fin n) K),\n      G.transpose = G → G.det ≠ 0 →\n      let V := Fin n → K\n      let M := Matrix (Fin n) (Fin n) K\n      let q := Fintype.card K\n      let pair := fun x y : V => dotProduct x (G.mulVec y)\n      let goodPrefix := fun (k : ℕ) (U : M) => isRootPrefix K n k G U\n      let allowed := fun (k : ℕ) (U : M) (x : V) =>\n        (∀ i : Fin n, k < i.val → x i = 0) ∧\n        (∀ j : Fin n, j.val < k → pair (fun i => U i j) x = 0)\n      let extensionCount := fun (k : ℕ) (U : M) =>\n        Nat.card {x : V // allowed k U x ∧ pair x x = 0}\n      let isBasis := fun (k : ℕ) (U : M) (t : ℕ) (f : (Fin t → K) →ₗ[K] V) =>\n        Function.Injective f ∧ (∀ x : V, allowed k U x ↔ ∃ y : Fin t → K, f y = x)\n      let basisGram (t : ℕ) (f : (Fin t → K) →ₗ[K] V) : Matrix (Fin t) (Fin t) K :=\n        let basisVector := fun i j : Fin t => if j = i then (1 : K) else 0\n        fun i j => pair (f (basisVector i)) (f (basisVector j))\n      let count := prefixCount K n\n      count 0 G 0 = 1 ∧ (∀ r : ℕ, count 0 G (r + 1) = 0) ∧\n      (∀ k : ℕ, k ≤ n → count k G 0 = 1) ∧\n      (∀ k r : ℕ, k < n →\n        count (k + 1) G (r + 1) =\n          q ^ (r + 1) * count k G (r + 1) +\n            Finset.sum (Finset.univ.filter (fun U : M => goodPrefix k U ∧ U.rank = r))\n              (fun U => extensionCount k U - q ^ r)) ∧\n      (∀ (k : ℕ) (U : M), k < n → goodPrefix k U →\n        (∃ (t : ℕ) (f : (Fin t → K) →ₗ[K] V), isBasis k U t f) ∧\n        ∀ (t : ℕ) (f : (Fin t → K) →ₗ[K] V), isBasis k U t f →\n          let d := (basisGram t f).rank\n          let split := ∃ s : (Fin (t - d + d / 2) → K) →ₗ[K] (Fin t → K),\n            Function.Injective s ∧ ∀ a b, pair (f (s a)) (f (s b)) = 0\n          extensionCount k U =\n            if (2 : K) = 0 then\n              if ∀ x : Fin t → K, pair (f x) (f x) = 0 then q ^ t else q ^ (t - 1)\n            else if d = 0 then q ^ t\n            else if d % 2 = 1 then q ^ (t - 1)\n            else\n              let correction := (q - 1) * q ^ (t - d + d / 2 - 1)\n              if split then q ^ (t - 1) + correction else q ^ (t - 1) - correction) ∧\n      (∀ (k : ℕ) (U : M), k + 1 = n → goodPrefix k U →\n        let r := U.rank\n        let d := n - 2 * r\n        let ambientSplit := ∃ s : (Fin (n / 2) → K) →ₗ[K] V,\n          Function.Injective s ∧ ∀ a b, pair (s a) (s b) = 0\n        let isCharacteristicVector := fun c : V => ∀ x : V, pair c x ^ 2 = pair x x\n        let containsCharacteristicVector := ∃ y : V, isCharacteristicVector (U.mulVec y)\n        (∀ (t : ℕ) (f : (Fin t → K) →ₗ[K] V), isBasis k U t f →\n          t = n - r ∧ (basisGram t f).rank = d) ∧\n        ((2 : K) = 0 → ∃! c : V, isCharacteristicVector c) ∧\n        extensionCount k U =\n          if (2 : K) = 0 then\n            if containsCharacteristicVector then q ^ (n - r) else q ^ (n - r - 1)\n          else if d = 0 then q ^ r\n          else if d % 2 = 1 then q ^ (n - r - 1)\n          else\n            let correction := (q - 1) * q ^ (r + d / 2 - 1)\n            if ambientSplit then q ^ (n - r - 1) + correction\n            else q ^ (n - r - 1) - correction)) ∧\n    (∃ G H P : Matrix (Fin 2) (Fin 2) (ZMod 3),\n      G.transpose = G ∧ H.transpose = H ∧ G.det ≠ 0 ∧ H.det ≠ 0 ∧ P.det ≠ 0 ∧\n      P.transpose * G * P = H ∧\n      prefixCount (ZMod 3) 2 2 G 1 ≠ prefixCount (ZMod 3) 2 2 H 1)\n",
+    "state": "preparing",
+    "target_digest": "d304413f984d430fea69f49bdad4b534ee16171974ddcea0b28bddbdc6c6ce19"
+  },
+  "target_id": "proposition"
+}

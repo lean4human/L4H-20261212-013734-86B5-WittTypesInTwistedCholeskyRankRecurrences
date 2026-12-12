@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero is admitted along with the empty invertible Gram matrix.",
+      "clause": "ambient-domain",
+      "conclusion": "Finite field cardinality supplies the base of the counting powers, and the row support condition gives the relevant coordinate space.",
+      "definitions": "The ordered coordinates give the standard flag. The dot product following Gram multiplication is the stated bilinear pairing.",
+      "dependencies": "The source defines the triangular family on page One and makes its all-finite-fields range and zero-size convention explicit on page Twenty-Seven.",
+      "hypotheses": "Transpose equality gives symmetry and nonzero determinant gives nondegeneracy. Both conditions hold for the entire field domain.",
+      "nonvacuity": "The identity Gram matrix supplies an admissible form for every field and dimension.",
+      "quantifiers": "The binders range over every finite field, every natural dimension and every square matrix of that dimension.",
+      "scope_and_credit": "The arbitrary nondegenerate symmetric twist is the domain of Wu and Zhou’s fifth conclusion item.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At prefix length zero the old image is zero. At full prefix length the extra requirement on vanishing columns is empty.",
+      "clause": "prefix-and-extension-space",
+      "conclusion": "Allowed vectors have support in the first one more coordinates and are orthogonal to every retained column. Self-pairing zero singles out the extension choices.",
+      "definitions": "The prefix condition combines the upper-triangular zero pattern, zeros beyond the prefix, and the twisted Gram equation. Rank and cardinality give the desired counts.",
+      "dependencies": "The retained columns span the image since the other columns vanish. Orthogonality to these columns implies orthogonality to the whole image.",
+      "hypotheses": "The ambient form is symmetric and nondegenerate, and a zero Gram product makes the old image totally isotropic.",
+      "nonvacuity": "The zero matrix always belongs to the rank-zero stratum. The extension constraints describe a linear subspace before the self-pairing test.",
+      "quantifiers": "The rank stratum ranges over all legal prefix lengths and natural ranks. Extension uses a prefix strictly shorter than the full dimension.",
+      "scope_and_credit": "This is the prefix construction for the general twisted fiber. Section Six starts from rank strata for the standard dot-product fiber.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension zero the empty matrix is the sole root and there are no extensions.",
+      "clause": "initial-values",
+      "conclusion": "The initial count is one at rank zero and zero at positive rank. The rank-zero count stays one at each legal prefix.",
+      "definitions": "The empty prefix requires all columns to vanish. At any prefix length the rank-zero restriction selects the zero matrix.",
+      "dependencies": "The rank-zero characterization of matrices over a field and the prefix support condition determine these initial counts.",
+      "hypotheses": "The zero matrix has zero Gram product for each allowed ambient form.",
+      "nonvacuity": "The zero matrix is an actual root in every stratum whose count is asserted to be one.",
+      "quantifiers": "Rank zero is counted for each prefix length at most the dimension, and the positive ranks are enumerated as successors.",
+      "scope_and_credit": "The initial convention follows the zero-size and rank conventions of Section Six for the generalized twisted fiber.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty stratum contributes zero. The extension count bounds the old-image size from below, so natural-number subtraction has the stated meaning.",
+      "clause": "rank-recurrence",
+      "conclusion": "A column in the old image preserves rank, and one outside increases rank by one. The two terms add the corresponding contributions to the new stratum.",
+      "definitions": "The filtered finite set is the old stratum. The summand uses the number of legal self-orthogonal columns and the cardinality of the old image.",
+      "dependencies": "An image of a given dimension has size the field order to that dimension. That size accounts for the multiplicative factor and the subtraction.",
+      "hypotheses": "The zero Gram equation makes the old image totally isotropic. Its support is in the old flag space, so the entire image consists of legal new columns.",
+      "nonvacuity": "Erasing the new column identifies an old prefix uniquely. The zero column always preserves the old rank.",
+      "quantifiers": "For every prefix length below the dimension and every natural rank, the equality gives the count for the next prefix at the successor rank.",
+      "scope_and_credit": "This is the general twisted transition in item Five. Theorems Six dot Two and Six dot Seven give standard dot-product antecedents.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nonalternating and odd-quotient branches have positive restriction dimension. A positive even quotient has rank at least two and the size of the correction is below the leading term.",
+      "clause": "local-extension-coefficients",
+      "conclusion": "The six cases agree with the display. The alternating and zero-quotient cases count the whole space. In positive even quotient dimension the correction is added for split type and subtracted for nonsplit type.",
+      "definitions": "The restricted Gram rank equals the dimension of its radical quotient. A totally isotropic subspace of dimension radical dimension plus half the quotient dimension encodes splitting.",
+      "dependencies": "In characteristic two the square root of self-pairing is linear. In odd characteristic the nondegenerate zero count of Lemma Six dot Five is multiplied by the size of the radical, giving the stated sign and exponent.",
+      "hypotheses": "Characteristic two is tested by the vanishing of two in the field. The odd-characteristic cases distinguish zero, odd, and positive even quotient rank.",
+      "nonvacuity": "The basis existence conjunct makes the count assertion nonvacuous. A maximal totally isotropic subspace in the split quotient lifts along the full radical.",
+      "quantifiers": "Every good prefix at a legal extension step has a basis of its allowed space. The count formula holds for every such basis.",
+      "scope_and_credit": "Lemma Six dot Five is a prior zero-count result for a nondegenerate form. The frozen clause asks for coefficients along the flag for the full twisted family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero has no last column. When the quotient has dimension zero its vector count after lifting is the field size to the old rank.",
+      "clause": "final-column-witt-type",
+      "conclusion": "The restriction dimension subtracts the old rank, and the quotient dimension subtracts twice that rank. The odd positive even-rank sign uses ambient splitting. The characteristic-two branch uses membership of the unique characteristic vector.",
+      "definitions": "The standard flag has reached the whole ambient space. Membership in the old image is expressed using matrix multiplication on coordinate vectors.",
+      "dependencies": "Double orthogonal complement gives the dimension and characteristic-vector tests. In odd characteristic Witt reduction removes hyperbolic pairs along the old image and preserves the split criterion.",
+      "hypotheses": "Nondegeneracy of the ambient form and total isotropy of the old image make the radical of its orthogonal complement the old image itself.",
+      "nonvacuity": "Existence of an allowed-space basis is supplied by the earlier clause. In characteristic two the ambient pairing represents the linear square root of self-pairing by a unique vector.",
+      "quantifiers": "The properties apply to every good prefix one column short of full size and every basis of its allowed extension space.",
+      "scope_and_credit": "The final-column relation supplies explicit ambient Witt-type dependence for the twisted recurrence asked for in item Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both counts use the full prefix in dimension two, at rank one over the same three-element field, and use the same coordinate flag.",
+      "clause": "congruent-flag-witness",
+      "conclusion": "Unequal rank-one counts provide flag dependence inside a single ordinary congruence class.",
+      "definitions": "The first two matrices define the forms. The third relates them by congruence, and the full-length prefix count gives the fixed-flag rank-one count.",
+      "dependencies": "Under congruence the ambient Witt type agrees. A change of basis that moves the standard flag can alter the triangular root count.",
+      "hypotheses": "The Gram matrices are symmetric and invertible. The change of basis is invertible and transforms the first form to the second.",
+      "nonvacuity": "The hyperbolic matrix with off-diagonal entries one and the diagonal form with entries one and two give counts ten and four. Column vectors with coordinates one and two, and one and one, give the congruence.",
+      "quantifiers": "The existential quantifies two Gram matrices and a change of basis over the three-element field in dimension two.",
+      "scope_and_credit": "The witness supplies a concrete test of flag dependence as part of the frozen answer to Wu and Zhou’s fifth item.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d5a71000c35f358a1335e464edf73209d2dd9d84b42cc140018e2aeae2ce7dfa",
+  "repository": "lean4human/L4H-20261212-013734-86B5-WittTypesInTwistedCholeskyRankRecurrences",
+  "reviewer_operation": "site-review-5tSR3qXyNzWxEn43UlcrV8NK2AbjRK0RazOQADHEgfc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fifth open question on page Forty-Three asks for rank recurrences of triangular twisted zero fibers and their dependence on Witt type. The frozen manuscript covers every nondegenerate symmetric form in the standard triangular coordinates over every finite field. It gives every prefix base count and transition, the local extension coefficients and their final-column relation to the ambient type, and a congruent pair to demonstrate flag dependence. These conditions specify an answer to the full open question. The earlier standard dot-product recurrences and the nondegenerate zero-count lemma supply background. The preceding Frobenius equivariance item has a separate registration.",
+  "source_digest": "0f5f80d09a1b4e6a750c291c25edf41b2cd0a9334779a1cd65757578dadbefc2",
+  "target_id": "proposition"
+}
